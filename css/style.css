@@ -1087,11 +1087,42 @@ a:hover {
     transform: translateY(-5px);
 }
 
+.article-card.ieee-highlight {
+    grid-column: 1 / -1;
+    border-color: var(--border-lime);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
 .article-img-wrap {
     width: 100%;
     height: 200px;
     overflow: hidden;
     background: #0d0c0b;
+    position: relative;
+}
+
+.article-img-wrap.is-ieee-shot {
+    height: 250px;
+    background: #ffffff;
+}
+
+.article-img-wrap.is-ieee-shot img {
+    object-fit: contain;
+    object-position: center;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.ieee-meta-pill {
+    background: rgba(255, 77, 90, 0.14);
+    border: 1px solid var(--border-lime);
+    color: var(--accent-lime);
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.72rem;
 }
 
 .article-img-wrap img {
