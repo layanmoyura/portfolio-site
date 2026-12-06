@@ -148,7 +148,7 @@ a:hover {
 .sawad-wrapper {
     max-width: 1320px;
     margin: 0 auto;
-    padding: 36px 24px 60px 24px;
+    padding: 24px 24px 60px 24px;
     display: grid;
     grid-template-columns: 360px 1fr;
     gap: 40px;
@@ -161,14 +161,14 @@ a:hover {
    ========================================================================== */
 .sidebar-wrapper {
     position: sticky;
-    top: 32px;
+    top: 20px;
 }
 
 .profile-card {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-xl);
-    padding: 32px 24px;
+    padding: 20px 22px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -196,9 +196,9 @@ a:hover {
 
 .avatar-container {
     width: 100%;
-    max-width: 280px;
-    height: 280px;
-    margin-bottom: 24px;
+    max-width: 220px;
+    height: 185px;
+    margin-bottom: 14px;
     border-radius: var(--radius-lg);
     overflow: hidden;
     background: #11100f;
@@ -223,17 +223,17 @@ a:hover {
 .status-badge {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     background: rgba(197, 255, 65, 0.1);
     border: 1px solid rgba(197, 255, 65, 0.25);
     color: var(--accent-lime);
-    padding: 6px 14px;
+    padding: 4px 10px;
     border-radius: var(--radius-full);
-    font-size: 0.78rem;
+    font-size: 0.7rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
 }
 
 .status-dot {
@@ -251,37 +251,37 @@ a:hover {
 }
 
 .profile-name {
-    font-size: 1.85rem;
+    font-size: 1.65rem;
     font-weight: 800;
-    margin-bottom: 6px;
+    margin-bottom: 2px;
     letter-spacing: -0.03em;
 }
 
 .profile-role {
     color: var(--accent-lime);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
 }
 
 .profile-bio {
-    font-size: 0.88rem;
+    font-size: 0.83rem;
     color: var(--text-muted);
-    line-height: 1.6;
-    margin-bottom: 24px;
+    line-height: 1.45;
+    margin-bottom: 14px;
 }
 
 /* Social links in sidebar */
 .profile-socials {
     display: flex;
     justify-content: center;
-    gap: 10px;
-    margin-bottom: 26px;
+    gap: 8px;
+    margin-bottom: 14px;
 }
 
 .social-btn {
-    width: 42px;
-    height: 42px;
+    width: 36px;
+    height: 36px;
     border-radius: var(--radius-full);
     background: var(--bg-card-subtle);
     border: 1px solid var(--border-subtle);
@@ -289,7 +289,7 @@ a:hover {
     align-items: center;
     justify-content: center;
     color: var(--text-muted);
-    font-size: 1rem;
+    font-size: 0.92rem;
     transition: var(--transition-smooth);
 }
 
@@ -304,8 +304,14 @@ a:hover {
 .profile-actions {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
     width: 100%;
+}
+
+.profile-actions .btn-lime,
+.profile-actions .btn-outline-sawad {
+    padding: 10px 20px;
+    font-size: 0.85rem;
 }
 
 .btn-lime {
@@ -359,14 +365,14 @@ a:hover {
 
 /* Location & Meta info */
 .profile-meta {
-    margin-top: 22px;
-    padding-top: 18px;
+    margin-top: 14px;
+    padding-top: 12px;
     border-top: 1px solid var(--border-subtle);
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    font-size: 0.82rem;
+    gap: 4px;
+    font-size: 0.78rem;
     color: var(--text-muted);
 }
 
@@ -1804,8 +1810,8 @@ body.berserk-mode .berserk-canvas {
 .sidebar-badge-group {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 16px;
+    gap: 6px;
+    margin-bottom: 12px;
     flex-wrap: wrap;
     justify-content: center;
 }
@@ -1817,13 +1823,13 @@ body.berserk-mode .berserk-canvas {
 .struggler-pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     background: rgba(230, 40, 59, 0.1);
     border: 1px solid rgba(230, 40, 59, 0.32);
     color: #ff4d61;
-    padding: 6px 12px;
+    padding: 4px 10px;
     border-radius: var(--radius-full);
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
