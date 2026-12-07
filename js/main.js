@@ -129,8 +129,7 @@
         var typedStrings = [
             "Full Stack Software Engineer",
             "AI Coding Specialist (Google Antigravity & OpenAI Codex)",
-            "Cloud & DevOps Architecture (.NET, Angular, AWS)",
-            "The Code Struggler — Defying Causality"
+            "Cloud & DevOps Architecture (.NET, Angular, AWS)"
         ];
 
         new Typed('.typed-text-target', {
@@ -313,40 +312,8 @@
     // Berserk Theme Toggle Handler
     var $berserkToggle = $('#berserk-toggle');
     var $dockBerserkText = $('.dock-berserk-text');
-    // Default to active unless explicitly set to 'inactive'
-    var savedBerserkPref = localStorage.getItem('berserk-theme');
-    var isBerserkActive = savedBerserkPref !== 'inactive';
-
-    var applyBerserkTheme = function (enable, withSound) {
-        if (enable) {
-            $('body').addClass('berserk-mode');
-            $berserkToggle.addClass('active').attr('aria-pressed', 'true');
-            $dockBerserkText.text('Berserk');
-            localStorage.setItem('berserk-theme', 'active');
-            startEmbers();
-            if (withSound) {
-                playDragonslayerClang();
-            }
-        } else {
-            $('body').removeClass('berserk-mode');
-            $berserkToggle.removeClass('active').attr('aria-pressed', 'false');
-            $dockBerserkText.text('Berserk');
-            localStorage.setItem('berserk-theme', 'inactive');
-            stopEmbers();
-        }
-    };
-
-    // Initialize default theme (active by default)
-    if (isBerserkActive) {
-        applyBerserkTheme(true, false);
-    } else {
-        applyBerserkTheme(false, false);
-    }
-
-    $berserkToggle.on('click', function (e) {
-        e.preventDefault();
-        var isCurrentlyActive = $('body').hasClass('berserk-mode');
-        applyBerserkTheme(!isCurrentlyActive, true);
-    });
+    // Ensure clean workbench theme on load
+    $('body').removeClass('berserk-mode');
+    stopEmbers();
 
 })(jQuery);

@@ -1,41 +1,42 @@
 /* ==========================================================================
-   SAWAD FRAMER DESIGN SYSTEM — REIMAGINED FOR LAYAN MOYURA
-   A sleek, obsidian dark portfolio with electric lime accents (#c5ff41),
-   two-column bento grid, sticky profile sidebar, and micro-interactions.
+   LAYAN MOYURA PORTFOLIO — UNSLOPPED WORKBENCH DESIGN SYSTEM
+   Warm-graphite surfaces, 1px hairlines, Inter + JetBrains Mono,
+   4px spacing scale, nested radii, and disciplined crimson accent.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-    --bg-main: #151312;
-    --bg-card: #1c1a19;
-    --bg-card-hover: #22201e;
-    --bg-card-subtle: #242220;
-    --bg-input: #151312;
-    
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-light: rgba(255, 255, 255, 0.14);
-    --border-lime: rgba(197, 255, 65, 0.35);
-    
-    --accent-lime: #c5ff41;
-    --accent-lime-hover: #d4ff66;
-    --accent-lime-muted: rgba(197, 255, 65, 0.12);
-    --accent-orange: #f46c38;
-    
-    --text-primary: #ffffff;
-    --text-muted: #998f8f;
-    --text-dim: #6a6b6e;
-    
-    --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    --bg-main: #12110f;
+    --bg-card: #181614;
+    --bg-card-hover: #201d1a;
+    --bg-card-subtle: #24211e;
+    --bg-input: #12110f;
+
+    --border-subtle: rgba(239, 233, 222, 0.08);
+    --border-light: rgba(239, 233, 222, 0.14);
+    --border-lime: rgba(224, 62, 77, 0.42);
+
+    --accent-lime: #e03e4d;
+    --accent-lime-hover: #eb5260;
+    --accent-lime-muted: rgba(224, 62, 77, 0.12);
+    --accent-orange: #e03e4d;
+
+    --text-primary: #efe9de;
+    --text-muted: #9e978d;
+    --text-dim: #756f66;
+
+    --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    
-    --radius-sm: 8px;
-    --radius-md: 14px;
-    --radius-lg: 20px;
-    --radius-xl: 28px;
-    --radius-full: 9999px;
-    
-    --transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 8px;
+
+    --transition-smooth: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Base & Global Styles */
@@ -2096,4 +2097,371 @@ body.berserk-mode .footer-brand-glyph {
         padding: 20px 18px;
         gap: 14px;
     }
+}
+
+/* ==========================================================================
+   UNSLOP REDLINE PASS OVERRIDES (SPACING, COLOR, TYPE, DETAILS, MOTION)
+   ========================================================================== */
+section[id] {
+    scroll-margin-top: 84px;
+}
+
+/* Remove decorative radial washes and colored glows */
+.profile-card::before,
+.contact-card::after,
+body.berserk-mode::before {
+    display: none !important;
+}
+
+/* Quiet Type Hierarchy (weights 400-600, sentence case, tabular mono) */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.hero-giant-title {
+    font-size: clamp(2.5rem, 4.5vw, 3.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    text-transform: none;
+}
+
+.sawad-section-header h2 {
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-transform: none;
+}
+
+.section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 8px;
+}
+
+.section-tag i {
+    display: none;
+}
+
+/* Quiet Chrome & Hairline Surfaces */
+.profile-card,
+.hero-card,
+.project-card,
+.experience-card,
+.tool-card,
+.article-card,
+.contact-card,
+.stat-card {
+    border-color: var(--border-subtle);
+    box-shadow: none !important;
+}
+
+.profile-card:hover,
+.hero-card:hover,
+.project-card:hover,
+.experience-card:hover,
+.tool-card:hover,
+.article-card:hover,
+.contact-quick-pill:hover {
+    transform: none;
+    border-color: var(--border-light);
+    background-color: var(--bg-card-hover);
+    box-shadow: none !important;
+}
+
+/* Keep focus ring accessible */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--accent-lime);
+    outline-offset: 2px;
+}
+
+/* Sidebar & Badges */
+.status-badge {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    background: var(--bg-card-subtle);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    padding: 4px 10px;
+}
+
+.status-dot {
+    box-shadow: none;
+    animation: none;
+    background: #4cc38a;
+}
+
+.profile-name {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.profile-bio {
+    font-size: 0.875rem;
+    line-height: 1.55;
+}
+
+/* Buttons: controlled radius (8px), no uppercase, no glow */
+.btn-lime,
+.btn-outline-sawad {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+    border-radius: var(--radius-md);
+    box-shadow: none;
+}
+
+.btn-lime {
+    background: var(--accent-lime);
+    color: #ffffff !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.btn-lime:hover {
+    background: var(--accent-lime-hover);
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-lime:active,
+.btn-outline-sawad:active {
+    transform: scale(0.98);
+}
+
+.btn-outline-sawad {
+    background: var(--bg-card-subtle);
+    border-color: var(--border-subtle);
+}
+
+.btn-outline-sawad:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-light);
+    transform: none;
+}
+
+/* Floating Navigation Dock */
+.floating-dock {
+    border-radius: var(--radius-lg);
+    padding: 6px;
+    gap: 4px;
+    background: rgba(24, 22, 20, 0.92);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.dock-link {
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.dock-link.active {
+    background: var(--bg-card-subtle);
+    color: var(--text-primary);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-light);
+}
+
+/* Hero Intro & Stats */
+.hero-intro-pill {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    background: var(--bg-card-subtle);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+    padding: 4px 12px;
+}
+
+.hero-intro-pill .dot {
+    background: var(--accent-lime);
+    box-shadow: none;
+}
+
+.stat-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+}
+
+.stat-label {
+    font-size: 0.8125rem;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
+}
+
+/* Filter Dock & Project Cards */
+.portfolio-filter-dock {
+    gap: 8px;
+}
+
+.portfolio-filter-dock li {
+    border-radius: var(--radius-md);
+    padding: 8px 14px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    box-shadow: none !important;
+}
+
+.portfolio-filter-dock li.filter-active {
+    background: var(--accent-lime);
+    color: #ffffff;
+    border-color: var(--accent-lime);
+}
+
+.project-card:hover .project-img-wrap img,
+.article-card:hover .article-img-wrap img,
+.profile-card:hover .avatar-container img {
+    transform: none;
+    filter: none;
+}
+
+.avatar-container img {
+    filter: none;
+}
+
+.project-cat-pill,
+.tech-tag,
+.exp-date-pill,
+.exp-skill-chip,
+.ieee-meta-pill {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    border-radius: var(--radius-sm);
+}
+
+.project-cat-pill {
+    background: rgba(18, 17, 15, 0.88);
+    color: var(--text-primary);
+    border: 1px solid var(--border-light);
+    padding: 4px 10px;
+}
+
+.ieee-meta-pill {
+    background: var(--accent-lime-muted);
+    border: 1px solid var(--border-lime);
+    color: var(--accent-lime);
+    font-weight: 500;
+}
+
+.article-card.ieee-highlight {
+    border-color: var(--border-lime);
+}
+
+.project-title,
+.article-title,
+.exp-role-title {
+    font-weight: 500;
+}
+
+.action-icon-btn {
+    border-radius: var(--radius-md);
+}
+
+.action-icon-btn:hover {
+    transform: none;
+    background: var(--bg-card-hover);
+    color: var(--text-primary);
+    border-color: var(--border-light);
+}
+
+.article-read-btn {
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+}
+
+.article-read-btn:hover {
+    gap: 8px;
+}
+
+/* Tool Icons: quiet secondary color */
+.tool-icon-box,
+.tool-info-box {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background: var(--bg-card-subtle);
+    border: 1px solid var(--border-subtle);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 1.125rem;
+    flex-shrink: 0;
+}
+
+.tool-icon-box i,
+.tool-info-box i,
+.contact-quick-pill i,
+.article-meta i,
+.meta-item i {
+    color: var(--text-muted);
+}
+
+/* Contact Form Labels & Inputs */
+.form-label-sawad,
+.pill-text .label {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.form-input-sawad:focus {
+    border-color: var(--accent-lime);
+    box-shadow: 0 0 0 2px var(--accent-lime-muted);
+}
+
+/* Preloader: quiet fade without pulsing glow */
+.berserk-loader-brand {
+    animation: none;
+    filter: none;
+    color: var(--accent-lime);
+}
+
+.loader-brand-title {
+    font-family: var(--font-mono);
+    text-transform: none;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+    animation: none;
+}
+
+.back-to-top {
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    box-shadow: none;
+}
+
+.back-to-top:hover {
+    transform: none;
+    background: var(--accent-lime);
+    color: #ffffff;
 }
