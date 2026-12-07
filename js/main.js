@@ -14,9 +14,53 @@
     // Fallback safety timeout
     setTimeout(hideLoader, 1500);
 
-    // 2. Initiate WOW.js animations
-    if (typeof WOW !== 'undefined') {
-        new WOW().init();
+    // 2. GSAP 3 + ScrollTrigger Motion Controller (respects prefers-reduced-motion)
+    var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+
+    if (hasGsap && !prefersReducedMotion) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        var mm = gsap.matchMedia();
+        mm.add('(prefers-reduced-motion: no-preference)', function () {
+            // Above-the-fold entrance
+            var heroTargets = gsap.utils.toArray(
+                '.profile-card, .floating-dock-wrapper, .hero-intro-pill, .hero-giant-title, .hero-statement, .typed-wrapper, .stat-card'
+            );
+            if (heroTargets.length) {
+                gsap.from(heroTargets, {
+                    opacity: 0,
+                    y: 10,
+                    duration: 0.45,
+                    stagger: 0.05,
+                    ease: 'power3.out',
+                    delay: 0.14,
+                    clearProps: 'transform,opacity'
+                });
+            }
+
+            // Batched scroll reveals for section cards
+            var revealSelectors = '.project-card, .experience-card, .tool-card, .article-card, .contact-card';
+            var revealEls = gsap.utils.toArray(revealSelectors);
+            if (revealEls.length) {
+                gsap.set(revealEls, { opacity: 0, y: 12 });
+                ScrollTrigger.batch(revealEls, {
+                    start: 'top 88%',
+                    once: true,
+                    onEnter: function (batch) {
+                        gsap.to(batch, {
+                            opacity: 1,
+                            y: 0,
+                            duration: 0.4,
+                            stagger: 0.05,
+                            ease: 'power3.out',
+                            overwrite: true,
+                            clearProps: 'transform,opacity'
+                        });
+                    }
+                });
+            }
+        });
     }
 
     // 3. Back to Top Button
@@ -142,7 +186,7 @@
         });
     }
 
-    // 7. Portfolio Flex Grid Filter
+    // 7. Portfolio Flex Grid Filter (GSAP-powered with graceful fallback)
     var handleFilter = function ($btn) {
         $('#portfolio-filter li')
             .removeClass('filter-active')
@@ -152,22 +196,41 @@
         var filterValue = $btn.attr('data-filter');
 
         var $items = $('.portfolio-item');
-        if (filterValue === '*' || !filterValue) {
-            $items.each(function () {
-                var $item = $(this);
-                $item.stop(true, true).css('display', 'flex').fadeTo(250, 1);
-            });
-        } else {
-            $items.each(function () {
-                var $item = $(this);
-                if ($item.is(filterValue)) {
-                    $item.stop(true, true).css('display', 'flex').fadeTo(250, 1);
-                } else {
-                    $item.stop(true, true).fadeTo(200, 0, function () {
-                        $(this).css('display', 'none');
-                    });
+        var matched = [];
+
+        $items.each(function () {
+            var $item = $(this);
+            var isMatch = (filterValue === '*' || !filterValue) || $item.is(filterValue);
+            if (isMatch) {
+                $item.css('display', 'flex');
+                matched.push(this);
+            } else {
+                $item.css('display', 'none');
+            }
+        });
+
+        if (hasGsap && !prefersReducedMotion && matched.length) {
+            gsap.fromTo(
+                matched,
+                { opacity: 0, y: 8 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.24,
+                    stagger: 0.03,
+                    ease: 'power3.out',
+                    overwrite: true,
+                    clearProps: 'transform,opacity',
+                    onComplete: function () {
+                        ScrollTrigger.refresh();
+                    }
                 }
-            });
+            );
+        } else {
+            $(matched).css('opacity', 1);
+            if (hasGsap) {
+                ScrollTrigger.refresh();
+            }
         }
     };
 
