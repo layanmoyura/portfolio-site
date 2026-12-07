@@ -23,7 +23,21 @@
 
         var mm = gsap.matchMedia();
         mm.add('(prefers-reduced-motion: no-preference)', function () {
-            // Above-the-fold entrance
+            // 2a. Scrubbed top scroll progress hairline
+            if (document.querySelector('.scroll-progress-bar')) {
+                gsap.to('.scroll-progress-bar', {
+                    scaleX: 1,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: document.body,
+                        start: 'top top',
+                        end: 'bottom bottom',
+                        scrub: 0.15
+                    }
+                });
+            }
+
+            // 2b. Above-the-fold entrance
             var heroTargets = gsap.utils.toArray(
                 '.profile-card, .floating-dock-wrapper, .hero-intro-pill, .hero-giant-title, .hero-statement, .typed-wrapper, .stat-card'
             );
@@ -39,11 +53,49 @@
                 });
             }
 
-            // Batched scroll reveals for section cards
+            // 2c. Hero stat counter tween (preserves "+" suffix)
+            gsap.utils.toArray('.stat-num').forEach(function (el) {
+                var raw = el.textContent.trim();
+                var match = raw.match(/^(\d+)(\+?)$/);
+                if (!match) return;
+                var target = parseInt(match[1], 10);
+                var suffix = match[2] || '';
+                var counter = { val: 0 };
+                gsap.to(counter, {
+                    val: target,
+                    duration: 0.75,
+                    delay: 0.28,
+                    ease: 'power2.out',
+                    onUpdate: function () {
+                        el.textContent = Math.round(counter.val) + suffix;
+                    }
+                });
+            });
+
+            // 2d. Section header staggered reveals
+            gsap.utils.toArray('.sawad-section-header').forEach(function (header) {
+                var headerParts = header.querySelectorAll('.section-tag, h2');
+                if (!headerParts.length) return;
+                gsap.from(headerParts, {
+                    opacity: 0,
+                    y: 14,
+                    duration: 0.45,
+                    stagger: 0.08,
+                    ease: 'power3.out',
+                    clearProps: 'transform,opacity',
+                    scrollTrigger: {
+                        trigger: header,
+                        start: 'top 88%',
+                        once: true
+                    }
+                });
+            });
+
+            // 2e. Batched scroll reveals for section cards + inner chip cascade
             var revealSelectors = '.project-card, .experience-card, .tool-card, .article-card, .contact-card';
             var revealEls = gsap.utils.toArray(revealSelectors);
             if (revealEls.length) {
-                gsap.set(revealEls, { opacity: 0, y: 12 });
+                gsap.set(revealEls, { opacity: 0, y: 16 });
                 ScrollTrigger.batch(revealEls, {
                     start: 'top 88%',
                     once: true,
@@ -51,15 +103,82 @@
                         gsap.to(batch, {
                             opacity: 1,
                             y: 0,
-                            duration: 0.4,
-                            stagger: 0.05,
+                            duration: 0.45,
+                            stagger: 0.06,
                             ease: 'power3.out',
                             overwrite: true,
                             clearProps: 'transform,opacity'
                         });
+
+                        batch.forEach(function (card) {
+                            var chips = card.querySelectorAll('.tech-tag, .exp-skill-chip');
+                            if (chips.length) {
+                                gsap.fromTo(
+                                    chips,
+                                    { opacity: 0, y: 6 },
+                                    {
+                                        opacity: 1,
+                                        y: 0,
+                                        duration: 0.28,
+                                        stagger: 0.025,
+                                        delay: 0.12,
+                                        ease: 'power2.out',
+                                        clearProps: 'transform,opacity'
+                                    }
+                                );
+                            }
+                        });
                     }
                 });
             }
+
+            // 2f. Tactile press feedback for buttons & icon actions
+            gsap.utils.toArray('.btn-lime, .btn-outline-sawad, .action-icon-btn, .social-btn').forEach(function (btn) {
+                btn.addEventListener('pointerdown', function () {
+                    gsap.to(btn, { scale: 0.97, duration: 0.12, ease: 'power2.out' });
+                });
+                var resetBtn = function () {
+                    gsap.to(btn, { scale: 1, duration: 0.16, ease: 'power2.out', clearProps: 'transform' });
+                };
+                btn.addEventListener('pointerup', resetBtn);
+                btn.addEventListener('pointerleave', resetBtn);
+            });
+        });
+
+        // 2g. 60fps quickTo pointer tilt + media depth on desktop hover devices
+        mm.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', function () {
+            gsap.utils.toArray('.project-card, .article-card, .tool-card').forEach(function (card) {
+                var rotXTo = gsap.quickTo(card, 'rotateX', { duration: 0.3, ease: 'power3.out' });
+                var rotYTo = gsap.quickTo(card, 'rotateY', { duration: 0.3, ease: 'power3.out' });
+                var yTo = gsap.quickTo(card, 'y', { duration: 0.3, ease: 'power3.out' });
+                var mediaImg = card.querySelector('.project-img-wrap:not(.is-banner) img, .article-img-wrap:not(.is-ieee-shot) img');
+
+                card.addEventListener('pointermove', function (e) {
+                    var rect = card.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    var nx = (e.clientX - rect.left) / rect.width - 0.5;
+                    var ny = (e.clientY - rect.top) / rect.height - 0.5;
+                    gsap.set(card, { transformPerspective: 900 });
+                    rotYTo(nx * 5);
+                    rotXTo(-ny * 5);
+                    yTo(-3);
+                });
+
+                card.addEventListener('pointerenter', function () {
+                    if (mediaImg) {
+                        gsap.to(mediaImg, { scale: 1.03, duration: 0.35, ease: 'power3.out' });
+                    }
+                });
+
+                card.addEventListener('pointerleave', function () {
+                    rotXTo(0);
+                    rotYTo(0);
+                    yTo(0);
+                    if (mediaImg) {
+                        gsap.to(mediaImg, { scale: 1, duration: 0.35, ease: 'power3.out' });
+                    }
+                });
+            });
         });
     }
 
