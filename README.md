@@ -20,11 +20,11 @@ A static two-column portfolio built with plain HTML, CSS, and JavaScript (no bun
 
 ## Featured Projects
 
-| Project | Category | Key Tech | Source |
+| Project | Category | Key Tech | Links |
 | :--- | :--- | :--- | :--- |
 | **WorkFlowPro (Jiva)** | Enterprise SaaS & DevOps | `.NET 9`, `Angular 22`, `PostgreSQL 17`, `Docker`, `GitHub Webhooks` | [GitHub](https://github.com/layanpro123456/WorkFlowPro) |
-| **Apex LifeOS (AI Finance Tracker)** | AI Finance & Personal ERP | `Google Gemini Flash`, `Voice STT`, `GPS Mobility`, `Supabase`, `Android APK` | [GitHub](https://github.com/layanpro123456/ai-finance-tracker) |
-| **Formula Racing 3D** | 3D Web Simulation | `Next.js 14`, `Babylon.js`, `Havok Physics WASM`, `TypeScript` | [GitHub](https://github.com/layanmoyura/formula-racing-3d) |
+| **Apex LifeOS (AI Finance Tracker)** | AI Finance & Personal ERP | `Google Gemini Flash`, `Voice STT`, `GPS Mobility`, `Supabase`, `Android APK` | [Live](https://layanpro123456.github.io/ai-finance-tracker/) / [GitHub](https://github.com/layanpro123456/ai-finance-tracker) |
+| **Formula Racing 3D** | 3D Web Simulation | `Next.js 14`, `Babylon.js`, `Havok Physics WASM`, `TypeScript` | [Live](https://layanpro123456.github.io/formula-racing-3d/) / [GitHub](https://github.com/layanmoyura/formula-racing-3d) |
 | **MPTCP Router** | Networking & Protocols | `MPTCP`, `Linux`, `Routing Protocols` | — |
 | **VEGE.COM Web App** | Full Stack Web App | `Angular`, `.NET Core API`, `MSSQL` | [Frontend](https://github.com/layanmoyura/vegetable_distribution_sysetm_frontend) / [Backend](https://github.com/layanmoyura/vegetable_distribution_system_backend) |
 | **E2E Encrypted Chat** | Security & Messaging | `Cryptography`, `WebSockets`, `JavaScript` | [GitHub](https://github.com/layanmoyura/Client-Server-Encrypted-Chat-App) |
